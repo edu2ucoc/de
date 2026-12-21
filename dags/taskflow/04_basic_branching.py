@@ -28,34 +28,27 @@ KST = pendulum.timezone("Asia/Seoul") # 한국 표준시
      tags           = ["branching", "trigger_rule", "basic"] # 수정
 )
 def basic_branching():
-    # 3-1. TASK 정의
-    # jinja : flask|django|fastapi의 템플릿엔진, LLM프럼프트, {% 수행문 %}, {{ 값 }}
-    @task.bash(task_id="jinja_used_task")
-    def jinja_used():
-        # context의 특정값을 추출하기 위한 키값 그대로 사용
-        # 활성화 : DAG을 ON시키는 상황에서 자동 실행된 결과물 -> ds오차 있음
-        # 트리거 실행 : ds는 실제 실행(수행)시간으로 반영
-        # {{ <context의 특정값을 추출하기 위한 키> }} => 바로 출력됨
-        return (
-            "echo '기준일 {{ ds }}';"
-            "echo 'TASK ID {{ ti.task_id }}'"
-        )
+    # 3-1. TASK 정의 -> 수행 순서대로 정의할 필요 X
+    @task.branch(task_id="branch")
+    def choice_branch():
+        pass
 
-    @task.bash(task_id="macro_used_task")
-    def macro_used():
-        return (
-            "echo '일주일 전 날짜 {{ macros.ds_add( ds, -7) }}';"
-            "echo '난수 {{ macros.random() }}'" # jinja 템플릿 + macros.함수 활용
-        )
-
-    # 3-2. TASK 생성
-    t1 = jinja_used()
-    t2 = macro_used()
-    #t3 = 
-
+    @task(task_id="process")
+    def run_process():
+        pass    
+    
+    # 3-2. TASK 생성 (하이브리드 방식, taskflow + operator)
+    start = EmptyOperator(task_id="start")
+    skip  = EmptyOperator(task_id="skip")
+    end   = EmptyOperator(task_id="end")
+    branch  = choice_branch()
+    process = run_process()
+    
     # 3-3. TASK 의존성(수행순서)
-    # TASK 1개이면 의존성 표시 X
-    t1 >> t2 #>> t3
+    start >> branch
+    # branch에서는 process 혹은 skip 으로 전개되고, 무조건 이후는 end로 감
+    branch >> [process, skip] >> end
+    
     pass
 
 # 4. DAG 생성
