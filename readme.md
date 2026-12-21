@@ -11,13 +11,15 @@
    데이터 발생        : 실제와 거의 동일한 패턴으로 실제 데이터 처럼 내용/빈도등등 발생 => 제너레이터
     |
     ▼
-2. Data Injestion   : aws firehose(1분단위/15MB) , apache flink , kinesis|kafka => s3, E`L`K, E`F`K, ..
+2. Data Injestion   : aws firehose(1분단위/15MB) , apache flink , kinesis|kafka => s3, E`L`K,   
+                    E`F`K, .., Airflow를 활용하여 스케줄에 맞게 데이터 처리등 여러 작업 가능 (배치작업)
    데이터 수집/유입
     |
     ▼
 3. Data Storage     : s3(데이터 레이크)등 저장, s3(최초,중간,최종 목적지가 될수 있음),
                       db등다양한제품, 메달리온 아킥텍쳐(`브론즈`, 실버, 골드) 
                       Airflow를 활용하여 스케줄에 맞게 데이터 처리등 여러 작업 가능 (배치작업)
+                      ETL, ELT
    원본 데이터 저장
     |
     ▼   
@@ -29,6 +31,7 @@
 5. Data Modeling    : 대시보드용 관제, 인사이트 도출, 모델 학습(전이학습, 파인튜닝),AWS Athena(SQL),
                       Opensearch(검색, ELK), ..., 메달리온 아킥텍쳐(브론즈, 실버, `골드`)
                       Airflow를 활용하여 스케줄에 맞게 데이터 처리등 여러 작업 가능 (배치작업)
+                      ETL, ELT
    분석 가능한 데이터의 구조화
     |
     ▼
