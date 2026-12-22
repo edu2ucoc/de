@@ -104,4 +104,11 @@ def save_json( rows, context ):
     return str(path)
 
 
+def json_to_csv( json_path ):
+    # 1. json_path 경로에 있는 json 파일 로드 -> list[ dict ]
+    # 2. transform_rows() 처리 : 화씨 세팅
+    # 3. df로 구성
+    # 4. csv 저장
+    # 5. csv 경로 반환
+    pass
 
