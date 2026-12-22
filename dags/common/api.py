@@ -54,12 +54,19 @@ def init():
         +-----------+--------+----------+--------------+-------+---------------------+
     '''
     pass
-# 고객 정보 추출
+
+# 고객 정보 추출 -> 반환
+# select * from demo_credit_users limit 3;
 def extract():
-    pass
-# 신용 평가 진행
+    hook = MySqlHook(mysql_conn_id=MYSQL_CONN_ID)
+    rows = hook.get_records("select * from demo_credit_users limit 3;")
+    print( rows )
+    return rows
+
+# 신용 평가 진행-> 반환
 def transform( users ):
     pass
+
 # 신용 평가 내용 고객 데이터에 반영(업데이트)
 def load( results ):
     pass
