@@ -62,7 +62,7 @@ def extract():
     # 쿼리 결과물 [{}, {},..] 이면 베스트, 설정하거나 컨버전하거나
     # 설정 : 대시보드>관리자>커넥션>mysql_default에 접속
     # { "cursor":"DictCursor" } 추가후 저장 => select 수행하면 데이터는 dict로 구성됨
-    rows = list(hook.get_records("select * from demo_credit_users limit 3;"))
+    rows = list(hook.get_records("select user_id, income, loan_amt from demo_credit_users limit 3;"))
     print( rows )
     return rows
 
@@ -99,7 +99,7 @@ def load( results ):
             ]
             cursor.executemany(sql, params)
             conn.commit()
-    except as e:
+    except Exception as e:
         conn.rollback()
         print( "오류처리", e )
     else:
