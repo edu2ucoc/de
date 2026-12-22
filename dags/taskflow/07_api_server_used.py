@@ -48,13 +48,13 @@ def api_server_used():
         load( results )
 
     # 5. task 생성
-    init  = init_table_insert_user_task()
+    created  = init_table_insert_user_task()
     users = extract_user_task()
     results = transform_user_task( users )
     load_user_task( results )
 
     # 6. 의존성, xcom을 사용하는 특성 활용
-    init >> users
+    created >> users
 
 # 4. DAG 생성
 api_server_used()
