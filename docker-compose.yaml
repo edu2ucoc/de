@@ -41,6 +41,7 @@ services:
       - mysql-db-volume:/var/lib/mysql
 
   # api server : 합성 고객 데이터에 대한 모의 평가 API 서버
+  # docker compose up -d --build
   ai-api-server:
     build:  ./api_server
     container_name: airflow-ai-api-server
