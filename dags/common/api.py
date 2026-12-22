@@ -27,3 +27,13 @@ DUMMY_USERS = [
     ("demo-1002", 35000, 10000),
     ("demo-1003", 70000, 20000),
 ]
+
+# 테이블 초기화, 더미 데이터 삽입
+def init():
+    pass
+def extract():
+    pass
+def transform( users ):
+    pass
+def load( results ):
+    pass
