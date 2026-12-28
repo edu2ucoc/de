@@ -37,8 +37,20 @@ UPLOAD_FILE_NAME = "sensor_data.csv"        # 업로드 파일명
 )
 def aws_s3_consumer():
     # 3-1. task 선언 및 생성
+    # 센서 오퍼레이터 구성 -> 센싱 작업 진행
+    wait_for_trigger = S3KeySensor(
+
+    )
+    # 센서에 잡힌 객체 읽기
+    @task
+    def extract_data():
+        pass
+
+    # 해당 객체 삭제 -> 최초 상태를 유지 -> 센서 작동 준비
+    delete_data = S3DeleteObjectsOperator()
+
     # 3-2. 의존성
-    pass
+    wait_for_trigger >> extract_data() >> delete_data # 감지 > 읽기(및 처리) > 삭제
 
 # 4. DAG 객체 생성
 aws_s3_consumer()

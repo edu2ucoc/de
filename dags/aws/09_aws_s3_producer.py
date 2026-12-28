@@ -16,7 +16,7 @@ from common import AWS_CONN_ID, BUCKET_NAME
 KST = pendulum.timezone("Asia/Seoul") # 한국 표준시
 # aws 관련 상수 정의
 UPLOAD_FILE_NAME = "sensor_data.csv"        # 업로드 파일명
-DATA_PATH   = "/opt/airflow/dags/data"
+DATA_PATH   = "/opt/airflow/data" # 위치 변경후 시도
 LOCAL_PATH  = f"{DATA_PATH}/{UPLOAD_FILE_NAME}" # 컨테이너 내부 파일 실경로
 
 # 3. DAG 정의
@@ -39,14 +39,16 @@ def aws_s3_producer():
     # 데이터 생성 -> 임의로 구성(일종의 제너레이터, 미니멈)
     @task.bash
     def create_dummy_data_csv():
+        # $(date -u +%FT%TZ) : utc 형식으로 년원일 시분초 포멧으로 시간값 출력 $()
         return f"""
-            set -e
-            mkdir -p {DATA_PATH}
-            echo "id,timestamp,value" > {LOCAL_PATH}
-            echo "1,$(date -u +%FT%TZ),100" >> {LOCAL_PATH}
-            echo "2,$(date -u +%FT%TZ),500" >> {LOCAL_PATH}
-            cat {LOCAL_PATH}
+            set -e                                              # 명령 실패 시 중단
+            mkdir -p {DATA_PATH}                                # 저장 폴더 생성
+            echo "id,timestamp,value" > {LOCAL_PATH}            # sensor_data.csv에 기록, 컬럼파트
+            echo "1,$(date -u +%FT%TZ),100" >> {LOCAL_PATH}     # sensor_data.csv에 기록, 데이터파트
+            echo "2,$(date -u +%FT%TZ),500" >> {LOCAL_PATH}     # sensor_data.csv에 기록, 데이터파트
+            cat {LOCAL_PATH}                                    # 생성된 내용 출력
         """
+    
     upload_to_s3 = LocalFilesystemToS3Operator(
         task_id     = "upload_to_s3",   # task 고유 ID
         filename    = LOCAL_PATH,       # 업로드할 로컬 파일 경로
