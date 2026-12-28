@@ -90,3 +90,41 @@ mysql> show tables;
             bronze/  : O
             /bronze/ : X  => 경로가 2단계 생성됨 (2 depth)
         ```
+
+# AWS Fargate
+- ECS, EKS 내부에서 실행 환경에 대한 선택 옵션
+- 관리 콘솔이 AWS에서는 없음
+- 특징
+    - EC2와 같이 직접 구성 하는 서비스 x
+    - 이미지 생성 => ECR 등록 => 필요시 ECS를 이용하여 컨테이너 직접 실행 -> `서버리스` 방식으로 실행
+    - 비용 가장 저렴
+    - 구성 => 테라폼 구성 (인프라 구성)
+
+# 로그 생성기
+- 로그 포멧
+```json
+{
+  "schema_version": "1.0",
+  "record_type": "application_log",
+  "event_id": "...",
+  "trace_id": "...",
+  "run_id": "...",
+  "occurred_at": "2026-08-12T16:30:11.123+09:00",
+  "generated_at_utc": "2026-08-12T07:30:11.123+00:00",
+  "domain": "ecommerce",
+  "event_type": "order_created",
+  "service": {...},
+  "client": {...},
+  "request": {
+    "method": "POST",
+    "path": "/api/orders",
+    "request_bytes": 1234
+  },
+  "response": {
+    "status_code": 201,
+    "latency_ms": 287,
+    "response_bytes": 3590
+  },
+  "data": {... domain specific ...}  <- 도메인별로 커스텀 구성
+}
+```
