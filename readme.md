@@ -67,3 +67,12 @@ mysql> show tables;
 +----------------------------+
 1 row in set (0.00 sec)
 ```
+
+
+# AWS 연동
+- airflow 대시보드 > 홈 > 관리자 > + 커넥션 추가 > 
+    ![alt text](image.png)
+- 추가 필드 
+```
+    {"region_name":"ap-northeast-2"}
+```
