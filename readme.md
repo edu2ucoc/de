@@ -125,6 +125,14 @@ Fargate(python+ecs등) -> Kinesis -> firehose -> S3(Bronze Layer)
 .\scripts\run-local.bat finance 60 5 0.02 both 1
 ```
 
+- setup.bat|sh
+  - run-generator.bat|sh 위해서 사전 세팅
+    - Docker 기반 구동후 진행
+    - 인프라 구성(테라폼), 이미지(로그제너레이터 포함) 도커로 생성 > 푸시
+
+- run-generator.bat|sh
+  - fargate로 로그 생성 내용
+
 
 # 로그 제너레이터 구조
 ```
