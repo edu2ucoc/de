@@ -62,7 +62,10 @@ def aws_s3_consumer():
 
     # 해당 객체 삭제 -> 최초 상태를 유지 -> 센서 작동 준비
     delete_data = S3DeleteObjectsOperator(
-        task_id = "delete_data"
+        task_id = "delete_data",
+        keys    = [S3_KEY],
+        bucket  = BUCKET_NAME,
+        aws_conn_id = AWS_CONN_ID,
     )
 
     # 3-2. 의존성
