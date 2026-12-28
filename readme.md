@@ -101,7 +101,7 @@ mysql> show tables;
     - 구성 => 테라폼 구성 (인프라 구성)
 
 # 로그 생성기
-- 로그 포멧
+## 로그 포멧
 ```json
 {
   "schema_version": "1.0",
@@ -128,3 +128,12 @@ mysql> show tables;
   "data": {... domain specific ...}  <- 도메인별로 커스텀 구성
 }
 ```
+
+## 도메인별 이벤트
+| DOMAIN | 주요 이벤트 예시 |
+|---|---|
+| `ecommerce` | product_view, search, add_to_cart, checkout, order_created, payment_completed |
+| `finance` | account_login, balance_inquiry, card_payment, transfer, deposit, withdrawal |
+| `smartfactory` | sensor_reading, equipment_state, quality_inspection, alarm, maintenance_event |
+| `game` | login, session_heartbeat, match_started, match_finished, item_purchase, quest_completed |
+
