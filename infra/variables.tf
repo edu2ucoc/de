@@ -13,9 +13,9 @@ variable "vpc_cidr" {
   description = "VPC CIDR, fargate 전용"
   type        = string
 }
-variable "public_subnet_cidrs" {  
+variable "public_subnet_cidrs" {
   # 대부분 리전은 AZ가 최소 2개 ~ 4개 
-  default     = ["10.20.1.0/24","10.20.2.0/24"]
+  default     = ["10.20.1.0/24", "10.20.2.0/24"]
   description = "AZ 가용영역 2개로 지정"
   type        = list(string)
 }
