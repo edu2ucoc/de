@@ -1,9 +1,9 @@
 # 저장소 구성
-resource "aws_ecr_repository" "generator" {  
-  name = local.repository_name
-  image_tag_mutability = "MUTABLE"  # 같은 태그로 이미지 갱신 허용
-  force_delete = true               # 저장소 삭제시 이미지 같이 삭제여부
-  image_scanning_configuration {    # 이미지 푸시시 자동검사
+resource "aws_ecr_repository" "generator" {
+  name                 = local.repository_name
+  image_tag_mutability = "MUTABLE" # 같은 태그로 이미지 갱신 허용
+  force_delete         = true      # 저장소 삭제시 이미지 같이 삭제여부
+  image_scanning_configuration {   # 이미지 푸시시 자동검사
     scan_on_push = true
   }
   tags = {
