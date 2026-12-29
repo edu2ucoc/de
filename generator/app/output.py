@@ -63,10 +63,19 @@ class JsonlOutput:
         if self.mode in {"stdout", "both"}:
             # stdout에 즉시 출력해 컨테이너 로그로 전달
             print(line, flush=True)
+
         # 파일이 실제로 열려 있을 때만 파일 작업 수행
         if self._handle is not None:
             # 파일 출력 모드에서는 이벤트 한 건을 한 줄로 기록
             self._handle.write(line + os.linesep)
+
+        # [브론즈 추가] kinesis로 전송
+        if self._kinesis:
+            self._kinesis.put_record(
+                StreamName = self.kinesis_stream_name,   # 대상 kinesis 이름
+                Data = (line+"\n").encode('utf-8'),      # 데이터(로그)
+                PartitionKey = str(event.get("domain","default")) # 도메인값 설정
+            )
 
     # 열려 있는 로그 파일 핸들을 안전하게 닫음
     def close(self) -> None:
