@@ -20,7 +20,7 @@ variable "public_subnet_cidrs" {
   type        = list(string)
 }
 variable "log_retention_days" {
-  default = 7
-  type = number
+  default     = 7
+  type        = number
   description = "로그 저장 기간. 이후 자동 삭제"
 }
