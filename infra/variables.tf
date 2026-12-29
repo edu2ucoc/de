@@ -55,3 +55,16 @@ variable "kinesis_retention_hour" {
   type        = number
   description = "KDS 미전송 데이터 보관 시간"
 }
+# 버퍼 용량
+# 최소 1 MiB, 최대 128 MiB입니다. 5 MiB을(를) 권장
+variable "firehose_buffer_size" {
+  default     = 1
+  type        = number
+  description = "해당 크기만큼 데이터가 쌓이면 강제 전송.실습상 최소로 정의"
+}
+# 최소 0 초, 최대 900 초입니다. 300 초을(를) 권장 
+variable "firehose_buffer_interval" {
+  default     = 60
+  type        = number
+  description = "해당 시간까지 데이터가 쌓이면 강제 전송. 단 용량이 목표량에 도달하지 않았을때. 실습상 나름 최소로 정의"
+}
