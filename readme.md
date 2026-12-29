@@ -8,9 +8,11 @@
 - `log_gen(시뮬레이터)` > bronze 단계 구성 (kinesis,firehose,s3) > silver 단계 구성 (pandas/spark등 활용, s3, flink/lambda) > gold 단계 구성 (athena, opensearch)
 - log_gen 브런치 목표 인프라
   ```
-                                    ┌→ CloudWatch Logs
-                                    │   운영/디버깅
-    `Fargate 기반 log generator` ────┤
+    로그발생->ecs에서 task 가동 -> aws ecs run-task ...
+    
+                                              ┌→ CloudWatch Logs
+                                              │   운영/디버깅
+    `Fargate(ECS task) 기반 log generator` ────┤
   ```
 
 # AWS Fargate
