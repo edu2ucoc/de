@@ -219,5 +219,5 @@ L generator
 # 삭제 (위치에 따라 명령 옵션 조절)
 ```
 # ~/infra 에서 아래 명령
-terraform destroy
+terraform -chdir=infra destroy
 ```
