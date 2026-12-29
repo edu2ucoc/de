@@ -42,6 +42,7 @@ variable "image_tag" {
   description = "task가 정의될때 참고하는 태그명, 가장 최신을 의미"
 }
 
+# [브론즈 추가]
 # 샤드 개수
 variable "kinesis_shard_count" {
   default     = 1
