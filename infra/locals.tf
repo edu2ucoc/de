@@ -17,7 +17,7 @@ locals {
   repository_name = "${var.project_name}-repo"
   # Cloudwatch의 로그 그룹
   log_group_name = "/ecs/${var.project_name}"
-  
+
   # [브론즈 추가] Kinesis 이름
   Kinesis_stream_name = "${var.project_name}-kinesis"
   firehose_name       = "${var.project_name}-firehose"
