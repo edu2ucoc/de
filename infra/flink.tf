@@ -28,6 +28,8 @@ resource "aws_s3_object" "flink_app" {
 
 # flink 
 resource "aws_kinesisanalyticsv2_application" "silver" {
+  provider = aws.flink_no_tags
+  
   # 이름
   name = local.flink_application_name
   # 설명
@@ -131,8 +133,8 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
   }
   depends_on = [
     # 역활(권한을 가진)
+    aws_iam_role_policy.flink,
     # 앱->실제 키
     aws_s3_object.flink_app
   ]
-  provider = 
 }
