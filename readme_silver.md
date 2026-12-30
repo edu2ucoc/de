@@ -3,11 +3,7 @@
 # → ← ↑ ↓
 로그 생성기 (fargate, ECS)
         ↓
-    Kinesis
-        ↓
-    firehose  →  s3 bronze (raw data) : 원본 데이터 보관 (기간 설정->정책)
-        ↓
-    Kinesis
+    Kinesis → firehose  →  s3 bronze (raw data) : 원본 데이터 보관 (기간 설정->정책)        
         ↓
      flink → 비정상 데이터 Kinesis → firehose → s3 rejected
      (검증/정제/변환등 전처리 수행, 실시간 스트리밍에서 데이터 전처리 수행 서비스)
@@ -37,3 +33,20 @@
         - 코드를 외부에서 작성(라이브러리(패키지) 추가) => 업로드
         - 언어 : 자바, 파이썬, node등... 
     - 실시간 처리 필요 없다면 -> airflow를 사용하여 pandas/polars/spark로 처리 
+
+# 데이터 레이크(저장소 관점)
+- 데이터, 소스코드(flink앱, lambda앱, spark 앱, 파이썬 코드)
+```
+s3 버킷
+L bronze/
+    L year=.../month=.../day=.../hour=...
+L silver/
+    L year=.../month=.../day=.../hour=...
+L flink/
+    L applications/
+        L xxxx.zip(*.py, pom.xml, *.jar)
+L errors/
+    L bronze/
+    L silver/
+
+```
