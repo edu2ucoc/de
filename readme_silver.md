@@ -163,6 +163,10 @@ export PATH="$JAVA_HOME/bin:$PATH"
 --- 설치후
 java -version
 
+## 윈도우 설정
+- JAVA_HOME
+- C:\Program Files\Microsoft\jdk-11.0.33.102-hotspot\
+
 
 # maven
 ## 윈
