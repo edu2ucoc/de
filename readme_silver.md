@@ -1,4 +1,5 @@
 # 목표 시스템
+- 스마트 팩토리에서 발생되는 데이터를 실시간 처리하여 관제팀 대시보드상에 공급하는 데이터 파이프라인 구성(가정)
 ```
 # → ← ↑ ↓
 로그 생성기 (fargate, ECS)
@@ -99,4 +100,20 @@ L errors/
 
 ```
 
-# 
+# 인프라 구성
+```
+variables.tf
+version.tf    
+provider.tf
+locals.tf
+vpc.tf        
+sg.tf         
+iam.tf
+logs.tf       
+ecr.tf        
+ecs.tf
+output.tf
+kinesis.tf
+firehose.tf
+s3.tf
+```
