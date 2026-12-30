@@ -185,4 +185,8 @@ mvn -version
 ```
 .\scripts\build-flink.bat
 sh ./scripts/build-flink.sh
+---
+fink
+L target
+    L flink-silver.zip
 ```
