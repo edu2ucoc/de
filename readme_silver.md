@@ -155,12 +155,22 @@ L pom.xml           # 의존성 파일들을 다운로드가 필요하고,
 winget search Microsoft.OpenJDK 
 winget install Microsoft.OpenJDK.11
 
+
 ## 맥
 brew search microsoft-openjdk
 brew install --cask microsoft-openjdk@11
+export JAVA_HOME=$(/usr/libexec/java_home -v 11)
+export PATH="$JAVA_HOME/bin:$PATH"
 --- 설치후
 java -version
 
 
 # maven
+## 윈
+# https://maven.apache.org/download.cgi > apache-maven-3.10.3-bin.zip 다운로드
+# C:\apache-maven-3.9.16 압축해제
+# C:\apache-maven-3.9.16\bin 환경변수 path 추가
+
+## 맥
+brew install maven
 ```
