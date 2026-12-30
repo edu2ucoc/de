@@ -106,3 +106,8 @@ variable "flink_runtime_environment" {
   type        = string
   description = "flink의 런타임 환경 버전"
 }
+variable "flink_start_application" {
+  default     = true
+  type        = bool
+  description = "실행 옵션. 즉시 실행"
+}
