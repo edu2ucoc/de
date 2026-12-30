@@ -146,7 +146,8 @@ L application_properties.json # 로컬 수행시 input/output kinesis 설정 -> 
 L pom.xml           # 의존성 파일들을 다운로드가 필요하고, 
                     # 이에 대한 명세서 -> 이를 기반으로 다운로드후  zip 패키징함
 ```
-## 빌드
+
+## 빌드전 준비
 - 1차 빌드 구성, 인프라 구성후 kinesis arn 변경후 다시 빌드 수행
 - 사전 설치 프로그램 필요
 ```
@@ -154,8 +155,6 @@ L pom.xml           # 의존성 파일들을 다운로드가 필요하고,
 ## 윈도우
 winget search Microsoft.OpenJDK 
 winget install Microsoft.OpenJDK.11
-
-
 ## 맥
 brew search microsoft-openjdk
 brew install --cask microsoft-openjdk@11
@@ -173,4 +172,13 @@ java -version
 
 ## 맥
 brew install maven
+--- 설치후
+mvn -version
+
+```
+
+## 빌드
+```
+.\scripts\build-flink.bat
+sh ./scripts/build-flink.sh
 ```
