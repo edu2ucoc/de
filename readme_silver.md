@@ -151,7 +151,15 @@ L pom.xml           # 의존성 파일들을 다운로드가 필요하고,
 - 사전 설치 프로그램 필요
 ```
 # java
+## 윈도우
 winget search Microsoft.OpenJDK 
+winget install Microsoft.OpenJDK.11
+
+## 맥
+brew search microsoft-openjdk
+brew install --cask microsoft-openjdk@11
+--- 설치후
+java -version
 
 
 # maven
