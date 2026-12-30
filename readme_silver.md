@@ -102,18 +102,27 @@ L errors/
 
 # 인프라 구성
 ```
-variables.tf
+# 기존
+[*]variables.tf
 version.tf    
-provider.tf
-locals.tf
+[*]provider.tf
+[*]locals.tf
 vpc.tf        
 sg.tf         
 iam.tf
 logs.tf       
 ecr.tf        
 ecs.tf
-output.tf
+[*]output.tf
 kinesis.tf
-firehose.tf
+[*]firehose.tf
 s3.tf
+
+# 신규
+silver.tf               # silver kinesis, firehose
+rejected.tf             # rejected kinesis, firehose
+glue-silver.tf          # glue 데이터베이스, 테이블, 스키마 구성
+flink.tf                # flink 어플리케이션 구성
+flink-iam.tf            # 권한(flink, firehose, kinesis), 역활
+flink-logs.tf           # flink cloudwatch 로그 관리
 ```
