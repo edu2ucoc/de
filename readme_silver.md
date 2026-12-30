@@ -208,4 +208,12 @@ sh ./scripts/flink-status.sh
 +--------------------------------+-------------+-----------+
 |  ai-cp2-15-loggen-silver-flink |  FLINK-1_20 |  RUNNING  | <- 확인되면 로그 발생
 +--------------------------------+-------------+-----------+
+
+# 시작
+.\scripts\flink-start.bat
+# 중단
+.\scripts\flink-stop.bat
+
+# 로그 발생
+
 ```
