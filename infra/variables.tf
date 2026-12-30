@@ -118,3 +118,26 @@ variable "flink_source_init_position" {
   type        = string
   description = "flink가 데이터 처리할대 입력원쪽에서 어디서부터 처리할 것인가?"
 }
+# flink 어플리이션 구동시 병렬 구성에 대한 수치 지정
+# kinesis 샤드 1 => flink 병렬 1
+variable "flink_parallelism" {
+  default     = 1
+  type        = number
+  description = "병렬 세팅값"
+}
+# KPU(Kinesis Processing Unit) 하나당 paralel task 수 설정
+# KPU 컴퓨팅 과금 단위
+# flink_parallelism / flink_parallelism_per_kpu = 필요한 KPU
+# [v]kinesis 샤드 1 => flink 병렬 1,  parallelism_per_kpu 1 => 처리되는 KPU는 1
+# kinesis 샤드 4 => flink 병렬 4,  parallelism_per_kpu 1 => 처리되는 KPU는 4
+# kinesis 샤드 4 => flink 병렬 4,  parallelism_per_kpu 2 => 처리되는 KPU는 2
+# kinesis 샤드 4 => flink 병렬 4,  parallelism_per_kpu 4 => 처리되는 KPU는 1
+
+# kinesis 샤드 4 => flink 병렬 2 : flink 1개 task가 샤드 2개(여러개) 담당
+# kinesis 샤드 4 => flink 병렬 4 : flink 1개 task가 샤드 1개(여러개) 담당
+# kinesis 샤드 4 => flink 병렬 8 : 사용 하지 않는 상태 존재함(낭비)
+variable "flink_parallelism_per_kpu" {
+  default     = 1
+  type        = number
+  description = ""
+}
