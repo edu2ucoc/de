@@ -4,17 +4,17 @@ resource "aws_kinesis_stream" "rejected" {
   stream_mode_details {
     stream_mode = "PROVISIONED"
   }
-  shard_count = var.rejected_kinesis_shard_count
+  shard_count      = var.rejected_kinesis_shard_count
   retention_period = var.rejected_kinesis_retention_hour
 }
 
 # 실버레이어 단계에서 비정상 데이터가 흘러가는 kinesis에 연동되는 firehose 구성
 resource "aws_kinesis_firehose_delivery_stream" "rejected" {
   destination = "extended_s3"
-  name = local.rejected_firehose_name
+  name        = local.rejected_firehose_name
   kinesis_source_configuration {
     kinesis_stream_arn = aws_kinesis_stream.rejected.arn
-    role_arn = aws_iam_role.rejected_firehose_role.arn
+    role_arn           = aws_iam_role.rejected_firehose_role.arn
   }
   extended_s3_configuration {
     bucket_arn          = aws_s3_bucket.data.arn
