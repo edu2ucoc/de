@@ -41,18 +41,24 @@ resource "aws_glue_catalog_table" "silver" {
   }
   # 3. 실제 데이터의 위치, 형식, 스키마등등 정보 세팅 -> 컬럼
   storage_descriptor {
-    location = "s3://${aws_s3_bucket.data.bucket}/silver/"
+    # 데이터가 저장되는 실제 경로의 root
+    location        = "s3://${aws_s3_bucket.data.bucket}/silver/"
+    # Parquet 형식을 지정. s3에 저장되는 파일의 형태
+    input_format    = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat"
+    output_format   = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat"
+    # Parquet 형식 기반 내부 압축은 SNAPPY 포멧 적용 => 압축사용 표기
+    compressed      = true
 
-    input_format  = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat"
-    output_format = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat"
-
-    compressed = true
-
+    # parquet 파일과 glue/athena등 테이블간 데이터 구조를 해석하는 역활
     ser_de_info {
+      # 식별용 이름
       name                  = "silver-parquet"
+      # 데이터 해석용 지정 ser:직렬 de:역직렬 => 해석용 라이브러리
       serialization_library = "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"
     }
 
+    # silver 데이터의 공통 스키마 (도메인 별로 동일)
+    # 샘플 : {"schema_version":"1.0","record_type":"application_log","event_id":"6564873e-c47f-4393-bd8b-9a8b0c58e983","trace_id":"8cf64521b0d14809a236ecb803139e72","run_id":"local-1818123427","occurred_at":"2026-12-28T13:56:33.091+09:00","generated_at_utc":"2026-12-28T04:56:33.091+00:00","domain":"finance","event_type":"card_payment","service":{"name":"finance-api","environment":"simulation","instance_id":"sim-01"},"client":{"ip":"177.58.56.110","user_agent":"WhitelabelApp/4.8.1 Android","device_id":"4aa25673e6974e47"},"request":{"method":"POST","path":"/api/cards/payments","request_bytes":3902},"response":{"status_code":200,"latency_ms":102,"response_bytes":13435},"data":{"transaction_id":"txn_8eeae9b3c2ea4eb5b6","customer_id":"cus_127171","account_id":"acc_98688386","channel":"open_api","currency":"KRW","risk_score":11.36,"amount":1432000,"merchant_id":"mrc_68632","merchant_category":"subscription","authorization_result":"approved"}}
     columns {
       name = "schema_version"
       type = "string"
@@ -98,6 +104,8 @@ resource "aws_glue_catalog_table" "silver" {
       type = "string"
     }
 
+    # silver 데이터 구성중 중첩 스키마 해당됨 : { "":{} } => struct
+    # { "service":{"name":"", "environment":"", "instance_id":""} }
     columns {
       name = "service"
       type = "struct<name:string,environment:string,instance_id:string>"
@@ -117,7 +125,7 @@ resource "aws_glue_catalog_table" "silver" {
       name = "response"
       type = "struct<status_code:int,latency_ms:bigint,response_bytes:bigint>"
     }
-
+    # 도메일별로 상이하게 구성되는 파트 => 모드 도메인의 키들을 다 등록 => 없으면 결측, 있으면 값이 세팅
     columns {
       name = "data"
       type = "struct<user_id:string,session_id:string,product_id:string,category:string,quantity:bigint,unit_price:bigint,currency:string,campaign:string,keyword:string,result_count:bigint,order_id:string,total_amount:bigint,payment_method:string,payment_result:string,transaction_id:string,customer_id:string,account_id:string,channel:string,risk_score:double,amount:bigint,merchant_id:string,merchant_category:string,authorization_result:string,destination_bank:string,destination_account_token:string,transfer_result:string,balance:bigint,auth_method:string,login_result:string,player_id:string,server_region:string,player_level:bigint,ping_ms:bigint,platform:string,match_id:string,mode:string,party_size:bigint,result:string,score:bigint,duration_seconds:bigint,item_id:string,currency_type:string,purchase_result:string,quest_id:string,reward_xp:bigint,reward_gold:bigint,plant_id:string,line_id:string,equipment_id:string,equipment_type:string,message_id:string,temperature_c:double,vibration_mm_s:double,pressure_bar:double,rpm:bigint,state:string,runtime_seconds:bigint,lot_id:string,sample_size:bigint,defect_count:bigint,quality_result:string,alarm_code:string,severity:string,acknowledged:boolean,maintenance_type:string,technician_id:string,downtime_minutes:bigint>"
