@@ -194,6 +194,18 @@ L target
 
 # 최종 세팅
 ```
+# 셋업
 .\scripts\setup-flink.bat
 sh ./scripts/setup-flink.sh
+
+# flink 상태 체크
+# READY -> STARTING -> RUNNING
+.\scripts\flink-status.bat
+sh ./scripts/flink-status.sh
+---
++--------------------------------+-------------+-----------+
+|              Name              |   Runtime   |  Status   |
++--------------------------------+-------------+-----------+
+|  ai-cp2-15-loggen-silver-flink |  FLINK-1_20 |  RUNNING  | <- 확인되면 로그 발생
++--------------------------------+-------------+-----------+
 ```
